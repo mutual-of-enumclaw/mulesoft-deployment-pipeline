@@ -31,6 +31,12 @@ jobs:
       - name: checkout
         uses: actions/checkout@v2
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Cache
         uses: actions/cache@v3
         with:
@@ -86,6 +92,7 @@ jobs:
 
       - name: Deploy to Anypoint
         run: |
+          mvn -v
           mvn clean deploy -B -ntp -DmuleDeploy -P${{inputs.muleEnvironment}} \
           -DskipMunitTests \
           -s cicdSettings.xml \
